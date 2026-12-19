@@ -1,0 +1,314 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    /* Colors from tokens & theme.css */
+    --color-cream-canvas: #fbfaf9;
+    --color-stone-surface: #f2f0ed;
+    --color-ink-black: #121212;
+    --color-heading-charcoal: #343433;
+    --color-body-brown: #474645;
+    --color-muted-gray: #7e7e7d;
+    --color-stone-border: #e5d5c3;
+    --color-link-blue: #0086fc;
+    --color-sky-blue: #64c6ff;
+    --color-alt-blue: #00b2ff;
+    --color-grass-green: #00c978;
+    --color-mint: #00ca48;
+    --color-ember-orange: #ff3e00;
+    --color-sun-yellow: #ffcd6c;
+    --color-gold: #d48f00;
+    --color-honey: #ffbb26;
+    --color-coral-pink: #ff58ae;
+    --color-plum-violet: #9f4fff;
+    --color-alert-red: #ff2b3a;
+
+    /* Typography */
+    --font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Radii */
+    --radius-sm: 2px;
+    --radius-md: 6px;
+    --radius-lg: 10px;
+    --radius-3xl: 24px;
+    --radius-3xl-2: 32px;
+    --radius-full-2: 9999px;
+}
+
+:root {
+    --sa-bg-canvas: #fbfaf9;
+    --sa-bg-stone: #f2f0ed;
+    --sa-bg-sand: #f6f4ef;
+    --sa-bg-card: #ffffff;
+    --sa-bg-hover: #f7f5f2;
+    --sa-bg-input: #ffffff;
+
+    --sa-border-hairline: #f2f0ed;
+    --sa-border-strong: #e5d5c3;
+    --sa-border-input: #e2dfd9;
+
+    --sa-text-primary: #121212;
+    --sa-text-heading: #343433;
+    --sa-text-body: #474645;
+    --sa-text-muted: #7e7e7d;
+
+    --sa-btn-dark-bg: #121212;
+    --sa-btn-dark-text: #fbfaf9;
+    --sa-btn-sand-bg: #f6f4ef;
+    --sa-btn-sand-text: #121212;
+
+    --sa-link-blue: #0086fc;
+    --sa-ember-orange: #ff3e00;
+    --sa-mint: #00ca48;
+    --sa-grass: #00c978;
+    --sa-honey: #ffbb26;
+    --sa-gold: #d48f00;
+    --sa-alert-red: #ff2b3a;
+
+    --sa-badge-safe-bg: #e7f9ee;
+    --sa-badge-safe-text: #066e32;
+    --sa-badge-low-bg: #fff5db;
+    --sa-badge-low-text: #8c5c00;
+    --sa-badge-empty-bg: #ffe9eb;
+    --sa-badge-empty-text: #b81322;
+
+    --sa-shadow-card: inset 0 0 0 1px var(--sa-border-hairline);
+    --sa-shadow-elevated: 0 1px 6px 0 rgba(0, 0, 0, 0.04), 0 0 24px 0 rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] {
+    --sa-bg-canvas: #121212;
+    --sa-bg-stone: #181817;
+    --sa-bg-sand: #22211f;
+    --sa-bg-card: #1b1b1a;
+    --sa-bg-hover: #242321;
+    --sa-bg-input: #141413;
+
+    --sa-border-hairline: #2a2927;
+    --sa-border-strong: #3a3733;
+    --sa-border-input: #343330;
+
+    --sa-text-primary: #fbfaf9;
+    --sa-text-heading: #f2f0ed;
+    --sa-text-body: #c9c5bf;
+    --sa-text-muted: #94908a;
+
+    --sa-btn-dark-bg: #fbfaf9;
+    --sa-btn-dark-text: #121212;
+    --sa-btn-sand-bg: #262523;
+    --sa-btn-sand-text: #fbfaf9;
+
+    --sa-link-blue: #64c6ff;
+    --sa-ember-orange: #ff6938;
+    --sa-mint: #00ca48;
+    --sa-grass: #00c978;
+    --sa-honey: #ffbb26;
+    --sa-gold: #ffcd6c;
+    --sa-alert-red: #ff5663;
+
+    --sa-badge-safe-bg: rgba(0, 202, 72, 0.16);
+    --sa-badge-safe-text: #59e88d;
+    --sa-badge-low-bg: rgba(255, 187, 38, 0.18);
+    --sa-badge-low-text: #ffd675;
+    --sa-badge-empty-bg: rgba(255, 43, 58, 0.18);
+    --sa-badge-empty-text: #ff7b85;
+
+    --sa-shadow-card: inset 0 0 0 1px var(--sa-border-hairline);
+    --sa-shadow-elevated: 0 1px 8px 0 rgba(0, 0, 0, 0.25);
+}
+
+@layer base {
+    html {
+        font-family: var(--font-inter);
+        background-color: var(--sa-bg-canvas);
+        color: var(--sa-text-body);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        background-color: var(--sa-bg-canvas);
+        color: var(--sa-text-body);
+        transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    ::selection {
+        background-color: var(--sa-text-primary);
+        color: var(--sa-bg-canvas);
+    }
+
+    *:focus-visible {
+        outline: 2px solid var(--sa-text-primary);
+        outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--sa-bg-canvas);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--sa-border-strong);
+        border-radius: 9999px;
+    }
+}
+
+.sa-card {
+    background-color: var(--sa-bg-card);
+    border-radius: 10px;
+    box-shadow: var(--sa-shadow-card);
+    transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.sa-stone-panel {
+    background-color: var(--sa-bg-stone);
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px var(--sa-border-hairline);
+}
+
+.sa-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--sa-btn-dark-bg);
+    color: var(--sa-btn-dark-text);
+    border-radius: 32px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.006em;
+    transition: opacity 150ms ease, transform 150ms ease;
+    cursor: pointer;
+}
+
+.sa-btn-primary:hover {
+    opacity: 0.9;
+}
+
+.sa-btn-primary:active {
+    transform: translateY(1px);
+}
+
+.sa-btn-sand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--sa-btn-sand-bg);
+    color: var(--sa-btn-sand-text);
+    border-radius: 32px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.006em;
+    box-shadow: inset 0 0 0 1px var(--sa-border-hairline);
+    transition: background-color 150ms ease;
+    cursor: pointer;
+}
+
+.sa-btn-sand:hover {
+    background-color: var(--sa-bg-hover);
+}
+
+.sa-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--sa-bg-sand);
+    color: var(--sa-badge-empty-text);
+    border-radius: 32px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--sa-border-hairline);
+    transition: background-color 150ms ease;
+    cursor: pointer;
+}
+
+.sa-btn-danger:hover {
+    background-color: var(--sa-bg-hover);
+}
+
+.sa-inline-link {
+    color: var(--sa-ember-orange);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sa-inline-link:hover {
+    opacity: 0.85;
+}
+
+.sa-input {
+    width: 100%;
+    background-color: var(--sa-bg-input);
+    color: var(--sa-text-primary);
+    border: 1px solid var(--sa-border-input);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 1.45;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.sa-input::placeholder {
+    color: var(--sa-text-muted);
+}
+
+.sa-input:focus {
+    outline: none;
+    border-color: var(--sa-text-primary);
+}
+
+.sa-input[disabled],
+.sa-input[readonly] {
+    background-color: var(--sa-bg-stone);
+    color: var(--sa-text-muted);
+    cursor: not-allowed;
+}
+
+.sa-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+.sa-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--sa-text-body);
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.sa-nav-link:hover {
+    background-color: var(--sa-bg-card);
+    color: var(--sa-text-primary);
+}
+
+.sa-nav-link.is-active {
+    background-color: var(--sa-btn-dark-bg);
+    color: var(--sa-btn-dark-text);
+}
+
+.sa-table-row {
+    border-top: 1px solid var(--sa-border-hairline);
+    transition: background-color 140ms ease;
+}
+
+.sa-table-row:hover {
+    background-color: var(--sa-bg-hover);
+}
